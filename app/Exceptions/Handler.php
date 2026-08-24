@@ -43,8 +43,10 @@ class Handler extends ExceptionHandler
      */
     public function register()
     {
+		error_log(sprintf('>>> Entering register()'));
         $this->reportable(function (Throwable $e) {
             //
         });
+		error_log(sprintf('<<< Exiting register()'));
     }
 }

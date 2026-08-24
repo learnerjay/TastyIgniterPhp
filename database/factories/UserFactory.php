@@ -17,6 +17,8 @@ class UserFactory extends Factory
      */
     public function definition()
     {
+		error_log(sprintf('>>> Entering definition()'));
+		error_log(sprintf('<<< Exiting definition()'));
         return [
             'name' => $this->faker->name(),
             'email' => $this->faker->unique()->safeEmail(),
@@ -33,6 +35,8 @@ class UserFactory extends Factory
      */
     public function unverified()
     {
+		error_log(sprintf('>>> Entering unverified()'));
+		error_log(sprintf('<<< Exiting unverified()'));
         return $this->state(function (array $attributes) {
             return [
                 'email_verified_at' => null,

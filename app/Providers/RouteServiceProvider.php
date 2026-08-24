@@ -26,6 +26,7 @@ class RouteServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+		error_log(sprintf('>>> Entering boot()'));
         $this->configureRateLimiting();
 
         $this->routes(function () {
@@ -36,6 +37,7 @@ class RouteServiceProvider extends ServiceProvider
             Route::middleware('web')
                 ->group(base_path('routes/web.php'));
         });
+		error_log(sprintf('<<< Exiting boot()'));
     }
 
     /**
@@ -45,7 +47,9 @@ class RouteServiceProvider extends ServiceProvider
      */
     protected function configureRateLimiting()
     {
+		error_log(sprintf('>>> Entering configureRateLimiting()'));
         RateLimiter::for('api', function (Request $request) {
+		error_log(sprintf('<<< Exiting configureRateLimiting()'));
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });
     }
