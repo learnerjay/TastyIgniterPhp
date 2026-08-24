@@ -23,8 +23,10 @@ class AuthServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+		error_log(sprintf('>>> Entering boot()'));
         $this->registerPolicies();
 
         //
+		error_log(sprintf('<<< Exiting boot()'));
     }
 }

@@ -19,6 +19,7 @@ class RedirectIfAuthenticated
      */
     public function handle(Request $request, Closure $next, ...$guards)
     {
+		error_log(sprintf('>>> Entering handle($request=%s,$next=%s,$guards=%s)', is_scalar($request) ? $request : gettype($request), is_scalar($next) ? $next : gettype($next), is_scalar($guards) ? $guards : gettype($guards)));
         $guards = empty($guards) ? [null] : $guards;
 
         foreach ($guards as $guard) {
@@ -27,6 +28,7 @@ class RedirectIfAuthenticated
             }
         }
 
+		error_log(sprintf('<<< Exiting handle($request=%s,$next=%s,$guards=%s)', is_scalar($request) ? $request : gettype($request), is_scalar($next) ? $next : gettype($next), is_scalar($guards) ? $guards : gettype($guards)));
         return $next($request);
     }
 }

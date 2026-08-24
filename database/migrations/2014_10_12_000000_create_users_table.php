@@ -13,6 +13,7 @@ return new class extends Migration
      */
     public function up()
     {
+		error_log(sprintf('>>> Entering up()'));
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
@@ -22,6 +23,7 @@ return new class extends Migration
             $table->rememberToken();
             $table->timestamps();
         });
+		error_log(sprintf('<<< Exiting up()'));
     }
 
     /**
@@ -31,6 +33,8 @@ return new class extends Migration
      */
     public function down()
     {
+		error_log(sprintf('>>> Entering down()'));
         Schema::dropIfExists('users');
+		error_log(sprintf('<<< Exiting down()'));
     }
 };

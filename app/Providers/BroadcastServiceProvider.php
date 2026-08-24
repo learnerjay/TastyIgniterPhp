@@ -14,8 +14,10 @@ class BroadcastServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+		error_log(sprintf('>>> Entering boot()'));
         Broadcast::routes();
 
         require base_path('routes/channels.php');
+		error_log(sprintf('<<< Exiting boot()'));
     }
 }

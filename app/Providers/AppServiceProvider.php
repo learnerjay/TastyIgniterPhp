@@ -13,7 +13,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
+		error_log(sprintf('>>> Entering register()'));
         //
+		error_log(sprintf('<<< Exiting register()'));
     }
 
     /**
@@ -23,6 +25,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+		error_log(sprintf('>>> Entering boot()'));
         //
+		error_log(sprintf('<<< Exiting boot()'));
     }
 }
