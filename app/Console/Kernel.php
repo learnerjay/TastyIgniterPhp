@@ -15,7 +15,9 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
+		error_log(sprintf('>>> Entering schedule($schedule=%s)', is_scalar($schedule) ? $schedule : gettype($schedule)));
         // $schedule->command('inspire')->hourly();
+		error_log(sprintf('<<< Exiting schedule($schedule=%s)', is_scalar($schedule) ? $schedule : gettype($schedule)));
     }
 
     /**
@@ -25,8 +27,10 @@ class Kernel extends ConsoleKernel
      */
     protected function commands()
     {
+		error_log(sprintf('>>> Entering commands()'));
         $this->load(__DIR__.'/Commands');
 
         require base_path('routes/console.php');
+		error_log(sprintf('<<< Exiting commands()'));
     }
 }

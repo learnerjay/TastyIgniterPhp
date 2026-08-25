@@ -14,7 +14,9 @@ class Authenticate extends Middleware
      */
     protected function redirectTo($request)
     {
+		error_log(sprintf('>>> Entering redirectTo($request=%s)', is_scalar($request) ? $request : gettype($request)));
         if (! $request->expectsJson()) {
+		error_log(sprintf('<<< Exiting redirectTo($request=%s)', is_scalar($request) ? $request : gettype($request)));
             return route('login');
         }
     }

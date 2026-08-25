@@ -13,6 +13,7 @@ return new class extends Migration
      */
     public function up()
     {
+		error_log(sprintf('>>> Entering up()'));
         Schema::create('personal_access_tokens', function (Blueprint $table) {
             $table->id();
             $table->morphs('tokenable');
@@ -22,6 +23,7 @@ return new class extends Migration
             $table->timestamp('last_used_at')->nullable();
             $table->timestamps();
         });
+		error_log(sprintf('<<< Exiting up()'));
     }
 
     /**
@@ -31,6 +33,8 @@ return new class extends Migration
      */
     public function down()
     {
+		error_log(sprintf('>>> Entering down()'));
         Schema::dropIfExists('personal_access_tokens');
+		error_log(sprintf('<<< Exiting down()'));
     }
 };

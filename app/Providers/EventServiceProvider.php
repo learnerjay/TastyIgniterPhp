@@ -27,7 +27,9 @@ class EventServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+		error_log(sprintf('>>> Entering boot()'));
         //
+		error_log(sprintf('<<< Exiting boot()'));
     }
 
     /**
@@ -37,6 +39,8 @@ class EventServiceProvider extends ServiceProvider
      */
     public function shouldDiscoverEvents()
     {
+		error_log(sprintf('>>> Entering shouldDiscoverEvents()'));
+		error_log(sprintf('<<< Exiting shouldDiscoverEvents()'));
         return false;
     }
 }
