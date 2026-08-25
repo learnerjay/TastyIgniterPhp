@@ -13,6 +13,7 @@ class TrustHosts extends Middleware
      */
     public function hosts()
     {
+		error_log(sprintf('>>> Entering hosts()'));
         return [
             $this->allSubdomainsOfApplicationUrl(),
         ];
